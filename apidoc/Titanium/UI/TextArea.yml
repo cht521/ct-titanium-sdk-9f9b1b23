@@ -1,0 +1,678 @@
+---
+name: Titanium.UI.TextArea
+summary: A multiline text field that supports editing and scrolling.
+description: |
+    | Android | iOS |
+    | ------- | --- |
+    | ![Android](./textarea_android.png) | ![iOS](./textarea_ios.png) |
+
+    Use the <Titanium.UI.createTextArea> method or **&lt;TextArea&gt;** Alloy element to create a text area.
+
+    #### `click` event in iOS
+
+    In iOS 11+, `click` event in text area is not fired due to changes from apple.
+    Use `touchstart` event instead of `click` event.
+
+extends: Titanium.UI.View
+since: "0.8"
+excludes:
+    properties: [children]
+    methods: [add, remove, removeAllChildren, replaceAt]
+
+methods:
+  - name: blur
+    summary: Forces this text area to lose focus.
+
+  - name: focus
+    summary: Forces this text area to gain focus.
+
+  - name: hasText
+    summary: Returns `true` if this text area contains text.
+    returns:
+        type: Boolean
+        summary: True if this text area contains text.
+    since: "2.1.0"
+
+  - name: setSelection
+    summary: Selects the text in range (start, end).
+    platforms: [android, iphone, ipad, macos]
+    since: 3.0.0
+    parameters:
+      - name: start
+        summary: Start index for selection. Value ranges from 0 to the text's length.
+        type: Number
+      - name: end
+        summary: End index for selection, not inclusive. Value ranges from 0 to the text's length.
+        type: Number
+    description: |
+          Selects the text in range (start, end). If start equals end, no text will be selected,
+          and the cursor will move to the start position. End is not inclusive, meaning setSelection(0,0)
+          will not select the first character, but will move the cursor to the position before the first character.
+
+          On iOS, soft keyboard would show when text is selected.
+
+properties:
+
+  - name: keyboardAppearance
+    summary: Determines the appearance of the keyboard displayed when this text area is focused.
+    type: Number
+    constants: Titanium.UI.KEYBOARD_APPEARANCE_*
+    default: <Titanium.UI.KEYBOARD_APPEARANCE_DEFAULT>
+    platforms: [iphone, ipad, macos]
+
+  - name: attributedHintText
+    summary: Hint text attributed string.
+    description: |
+        The attributed hint text by the text area. If set, avoid setting common attributes
+        in text area, such as `hintText`, `color` and `font`, as unexpected behaviors may result.
+
+        This has no effect when used with `hintType` Ti.UI.HINT_TYPE_ANIMATED.
+
+        For Alloy, you can use an `<AttributedHintText>`
+        element inside a `<TextField>` element and set the text property as node text:
+
+        ``` xml
+        <Alloy>
+          <Window>
+              <TextField>
+                <AttributedHintText>
+                    Alloy is great!
+                </AttributedHintText>
+              </TextField>
+          </Window>
+        </Alloy>
+        ```
+
+        Then set attributes in the TSS file:
+
+        ``` js
+        "AttributedString" : {
+          attributes: [
+            {
+              type: Ti.UI.ATTRIBUTE_FOREGROUND_COLOR,
+              value: 'red',
+              range: [0, 5]
+            },
+            {
+              type: Ti.UI.ATTRIBUTE_UNDERLINES_STYLE,
+              value: Ti.UI.ATTRIBUTE_UNDERLINE_STYLE_SINGLE,
+              range: [9, 5]
+            }
+          ]
+        }
+
+        Since 13.2.0 you can also use the AttributedString object without `Titanium.UI.createAttributedString()`:
+        ``` js
+        var text =  'Bacon ipsum dolor Titanium SDK rocks! sit amet fatback leberkas salami sausage tongue strip steak.';
+        var label = Titanium.UI.createLabel({
+            attributedString: {
+                text: text,
+                attributes: [
+                    {
+                        type: Titanium.UI.ATTRIBUTE_UNDERLINES_STYLE,
+                        value: Ti.UI.ATTRIBUTE_UNDERLINE_STYLE_SINGLE,
+                        range: [text.indexOf('Titanium'), ('Titanium').length]
+                    },
+                    {
+                        type: Titanium.UI.ATTRIBUTE_BACKGROUND_COLOR,
+                        value: "red",
+                        range: [text.indexOf('Titanium'), ('Titanium').length]
+                    }
+                ]
+            }
+        });
+        ```
+    type: Titanium.UI.AttributedString
+    platforms: [android, iphone, ipad, macos]
+    since:
+        android: 3.6.0
+        iphone: 3.2.0
+        ipad: 3.2.0
+
+  - name: attributedString
+    summary: TextArea attributed string.
+    description: |
+        The underlying attributed string drawn by the textArea. If set, avoid setting common attributes
+        in textArea, such as `value`, `color` and `font`, as unexpected behaviors may result.
+
+        For Alloy, you can use an `<AttributedString>`
+        element inside a `<TextArea>` element and set the text property as node text:
+
+        ``` xml
+        <Alloy>
+          <Window>
+              <TextArea>
+                <AttributedString>
+                    Alloy is great!
+                </AttributedString>
+              </TextArea>
+          </Window>
+        </Alloy>
+        ```
+
+        Then set attributes in the TSS file:
+
+        ``` js
+        "AttributedString" : {
+          attributes: [
+            {
+              type: Ti.UI.ATTRIBUTE_FOREGROUND_COLOR,
+              value: 'red',
+              range: [0, 5]
+            },
+            {
+              type: Ti.UI.ATTRIBUTE_UNDERLINES_STYLE,
+              value: Ti.UI.ATTRIBUTE_UNDERLINE_STYLE_SINGLE,
+              range: [9, 5]
+            }
+          ]
+        }
+        ```
+    type: Titanium.UI.AttributedString
+    platforms: [android, iphone, ipad, macos]
+    since:
+        android: 3.6.0
+        iphone: 3.2.0
+        ipad: 3.2.0
+
+  - name: autocapitalization
+    summary: Determines how text is capitalized during typing.
+    type: Number
+    constants: Titanium.UI.TEXT_AUTOCAPITALIZATION_*
+    default: <Titanium.UI.TEXT_AUTOCAPITALIZATION_NONE>
+    platforms: [android, iphone, ipad, macos]
+
+  - name: autocorrect
+    summary: Determines whether to automatically correct text entered into this text area.
+    description: |
+        Set to `true` to enable automatic spelling correction. On iOS 9+, this can be used to disable QuickType suggestions.
+
+        If this property is not explicitly defined, it behaves as though it were set to `true`.
+
+        On Android and iOS, the returned default value is undefined, but behave as if the value is `true`.
+    type: Boolean
+    platforms: [android, iphone, ipad, macos]
+
+  - name: autofillType
+    summary: Sets the autofill type for the text area.
+    description: |
+        This sets the hint or content type to aid the autofill feature of iOS and Android to function.
+    type: String
+    constants: Titanium.UI.AUTOFILL_TYPE_*
+    default: undefined
+    since: "6.3.0"
+    platforms: [iphone, ipad, android, macos]
+
+  - name: autoLink
+    summary: Automatically convert text to clickable links.
+    description: |
+        iOS supports an additional autolink type, [AUTOLINK_CALENDAR](Titanium.UI.AUTOLINK_CALENDAR).
+
+        Multiple autolink values can be combined with a bitwise OR. For example:
+
+        ``` js
+        textArea.autoLink = Ti.UI.AUTOLINK_MAP_ADDRESSES|Ti.UI.AUTOLINK_PHONE_NUMBERS;
+        ```
+
+        Prior to Release 3.0, this field used platform-specific constants. These are now
+        deprecated in favor of the `AUTOLINK` constants.
+
+        On Android, the `LINKIFY` legacy constants are defined in <Titanium.UI.Android>.
+
+        On iOS, the `AUTODETECT` legacy constants are defined in <Titanium.UI.iOS>.
+
+    type: Number
+    constants: Titanium.UI.AUTOLINK_*
+    default: <Titanium.UI.AUTOLINK_NONE>
+    since: {android: "3.0.0"}
+    platforms: [android, iphone, ipad, macos]
+
+  - name: borderStyle
+    summary: Border style for the text area.
+    type: Number
+    constants: Titanium.UI.INPUT_BORDERSTYLE_*
+    default: <Titanium.UI.INPUT_BORDERSTYLE_FILLED>
+    availability: creation
+    platforms: [android]
+    since: 10.0.0
+
+  - name: clearOnEdit
+    summary: Determines whether the value of this text area should be cleared when it is focused.
+    type: Boolean
+    default: false
+    platforms: [android]
+
+  - name: color
+    summary: Color of the text in this text area, as a color name or hex triplet.
+    description: |
+        For information about color values, see the "Colors" section of <Titanium.UI>.
+    type: [String, Titanium.UI.Color]
+
+  - name: editable
+    summary: Determines whether this field can be edited.
+    type: Boolean
+    default: true
+
+  - name: ellipsize
+    summary: Determines whether an ellipsis (`...`) should be used to indicate truncated text.
+    type: Boolean
+    default: false
+    platforms: [android]
+
+  - name: enableCopy
+    summary: Determines if user can copy or cut text from the text area.
+    description: |
+        When set `false`, the "copy" and "cut" options will not appear in the context menu.
+        The `Command+C` and `Command+X` keyboard shortcuts will be ignored as well.
+    type: Boolean
+    default: true
+    since: "10.0.1"
+
+  - name: enableReturnKey
+    summary: |
+        Determines whether the return key is enabled automatically when there is text in this text
+        area.
+    description: |
+        If `true`, the return key is **disabled** when this text area is empty, and
+        automatically enabled as soon as the user types any text in the area.
+    type: Boolean
+    default: false
+
+  - name: focused
+    summary: Determines whether this TextArea has focus.
+    type: Boolean
+    default: false
+    permission: read-only
+    since: "9.1.0"
+
+  - name: font
+    summary: Font to use for text.
+    type: Font
+
+  - name: fullscreen
+    summary: |
+        Leave some space above the keyboard in landscape mode or not.
+    description: |
+        Switch between a fullscreen keyboard in landscape mode (default) or a non-fullscreen keyboard which
+        will leave some space to display UI elements.
+    type: Boolean
+    default: true
+    platforms: [android]
+    since: {android: "6.1.0"}
+
+  - name: hintText
+    summary: Hint text to display when the field is empty.
+    description: |
+        Hint text is hidden when the user enters text into this text area.
+
+        Use the backslash and letter `n` line feed character combination, ie `\n`, to force a new
+        line.
+
+        Use unicode characters, such as those included in (but not limited to) the
+        [Unicode List of Useful Symbols](http://en.wikibooks.org/w/index.php?title=Unicode/List_of_useful_symbols)
+        section of wikipedia, to insert special characters and symbols.
+    type: String
+    default: No hint text.
+    platforms: [android]
+
+  - name: hinttextid
+    summary: |
+        Key identifying a string from the locale file to use for the
+        [hintText](Titanium.UI.TextArea.hintText) property.
+    description: Only one of `hintText` or `hinttextid` should be specified.
+    type: String
+    since: "6.2.0"
+
+  - name: hintTextColor
+    summary: Color of hint text that displays when field is empty.
+    platforms: [android]
+    since: 4.1.0
+    description: |
+        Hint text color in Android is determined by the theme of the application.
+        By default, a Titanium app uses a Dark theme. When you create the background to be white,
+        the hint text color would also be white, hence not visible to the user. To change this, you can
+        edit the "tiapp.xml" file with another theme. Example as follows:
+
+        ``` xml
+        <android xmlns:android="http://schemas.android.com/apk/res/android">
+            <manifest>
+                <application android:theme="@style/Theme.MaterialComponents.Light.Bridge"/>
+            </manifest>
+        </android>
+        ```
+
+        Another way to change the hint text color is to use this property and specify a color.
+
+        This has no effect when used with `hintType` Ti.UI.HINT_TYPE_ANIMATED. Instead a theme must be
+        used that defines the `android:textColorHint` attribute.
+    type: String
+    default: Default Android theme's hint text color.
+
+  - name: hintType
+    summary: Hint type to display on the text field.
+    platforms: [android]
+    since: {android: "7.0.0"}
+    description: |
+        Setting this to <Titanium.UI.HINT_TYPE_ANIMATED> will use the animated TextInputLayout on Android.
+    type: Number
+    constants: [Titanium.UI.HINT_TYPE_*]
+    default: <Titanium.UI.HINT_TYPE_STATIC>
+
+  - name: handleLinks
+    summary: Specifies if the text area should allow user interaction with the given URL in the given range of text.
+    description: |
+        When the text is specified using an attributed string and the text has an attribute of type [ATTRIBUTE_LINK](Titanium.UI.ATTRIBUTE_LINK),
+        this property controls if the system should handle that link automatically.
+    type: Boolean
+    default: false
+    platforms: [iphone,ipad, macos]
+    since: 3.2.0
+
+  - name: html
+    summary: Pass a HTML-based string and it will be formatted accordingly.
+    description: |
+        Note that complex HTML structures like images are not supported.
+        Use a <Titanium.UI.WebView> for those cases.
+    platforms: [android, iphone, ipad, macos]
+    since: "12.7.0"
+    type: String
+
+  - name: keyboardToolbar
+    summary: |
+        Array of toolbar button objects or a [toolbar](Titanium.UI.Toolbar) to be used when the
+        keyboard is displayed.
+    description: |
+        As of Release 2.0, because iOS disallows a view (including toolbar buttons) to be in two places at
+        once, developers desiring textAreas or [textFields](Titanium.UI.TextField) to share a toolbar
+        can instead use a single [toolbar](Titanium.UI.Toolbar) instead of having arrays sharing
+        toolbar buttons.
+    type: [Array<Titanium.UI.View>, Titanium.UI.Toolbar]
+    platforms: [iphone, ipad, macos]
+
+  - name: keyboardToolbarColor
+    summary: Color of the keyboard toolbar if keyboardToolbar is an array, as a color name or hex triplet.
+    description: |
+        For information about color values, see the "Colors" section of <Titanium.UI>.
+    type: [String, Titanium.UI.Color]
+    platforms: [iphone,ipad, macos]
+
+  - name: keyboardToolbarHeight
+    summary: Height of the keyboard toolbar if keyboardToolbar is an array.
+    type: Number
+    platforms: [iphone, ipad, macos]
+
+  - name: keyboardType
+    summary: Keyboard type to display when this text area is focused.
+    description: |
+        When asking for a specific kind of user input, such as a phone number or email
+        address, you should always specify the appropriate keyboard type.
+    type: Number
+    constants: Titanium.UI.KEYBOARD_*
+    default: <Titanium.UI.KEYBOARD_DEFAULT>
+    platforms: [android, iphone, ipad, macos]
+
+  - name: lines
+    summary: Number of lines tall the text area height will be, if set.
+    description: Sets the height of the text area by line height. Set to -1 to respect the view's height property instead.
+    default: 1
+    type: Number
+    since: { android: "7.5.0", iphone: "13.3.0", ipad: "13.3.0", macos: "13.3.0" }
+    platforms: [android, iphone, ipad, macos]
+
+  - name: maxLength
+    summary: Maximum length of text field input.
+    description: Any attempt to input text beyond this length (including pasting a string
+        larger than `maxLength`) will not edit the field's contents. A value of -1
+        indicates unlimited length.
+    default: -1
+    type: Number
+    since: {android: "3.0.0", iphone: "3.0.0", ipad: "3.0.0"}
+    platforms: [android, iphone, ipad, macos]
+
+  - name: maxLines
+    summary: Maximum line count of text field input.
+    description: Sets the maximum number of lines that the field will extend to when pressing `Return`. Once the maximum is reached, the text area stops growing and scrolling is enabled. A value of `-1` means no limit.
+    default: -1
+    type: Number
+    since: { android: "7.5.0", iphone: "13.3.0", ipad: "13.3.0", macos: "13.3.0" }
+    platforms: [android, iphone, ipad, macos]
+
+  - name: padding
+    summary: Sets the left and right padding of this TextArea. The text will always be vertically centered.
+    type: Padding
+    platforms: [android, iphone, ipad, macos]
+    since: {android: "6.0.0", iphone: "6.1.0", ipad: "6.1.0"}
+
+  - name: returnKeyType
+    summary: |
+        Specifies the text to display on the keyboard `Return` key when this text area is focused.
+    type: Number
+    constants: Titanium.UI.RETURNKEY_*
+    default: <Titanium.UI.RETURNKEY_DEFAULT>
+    platforms: [iphone, ipad, macos]
+
+  - name: scrollsToTop
+    summary: Controls whether the scroll-to-top gesture is effective.
+    description: |
+        The scroll-to-top gesture is a tap on the status bar; The default value of this property is true.
+        This gesture works when you have a single visible text area.
+        If there are multiple table views, web views, text areas, and/or scroll views visible,
+        you will need to disable (set to false) on the above views you DON'T want this
+        behaviour on. The remaining view will then respond to scroll-to-top gesture.
+    type: Boolean
+    default: true
+    platforms: [iphone,ipad, macos]
+    since: 2.1.2
+
+  - name: showUndoRedoActions
+    summary: Determines if the undo and redo buttons on the left side of the keyboard should be displayed or not. Only valid on iOS 9 and above. This property can only be set upon creation.
+    type: Boolean
+    default: true
+    platforms: [ipad, macos]
+    since: 5.0.0
+
+  - name: suppressReturn
+    summary: Determines if the return key should be suppressed during text entry.
+    type: Boolean
+    platforms: [iphone, ipad, macos]
+
+  - name: textAlign
+    summary: |
+        Text alignment within this text area.
+
+        This has no effect on `hintText` when `hintType` is Ti.UI.HINT_TYPE_ANIMATED.
+    type: [String, Number]
+    constants: Titanium.UI.TEXT_ALIGNMENT_*
+    default: <Titanium.UI.TEXT_ALIGNMENT_LEFT>
+
+  - name: value
+    summary: Value of this text area, which may be set programmatically and modified by the user.
+    description: |
+        Use the backslash and letter `n` line feed character combination, ie `\n`, to force a new
+        line.
+
+        Use unicode characters, such as those included in (but not limited to) the
+        [Unicode List of Useful Symbols](http://en.wikibooks.org/w/index.php?title=Unicode/List_of_useful_symbols)
+        section of wikipedia, to insert special characters and symbols.
+    type: String
+
+  - name: scrollable
+    summary: Determines whether this text area can be scrolled.
+    type: Boolean
+    default: true
+    since: { iphone: "13.3.0", ipad: "13.3.0", macos: "13.3.0" }
+    platforms: [iphone, ipad, macos]
+
+  - name: selection
+    summary: Returns the currently selected text of the text area.
+    description: |
+        This property is useful to track the current cursor position of the text area. On iOS this property
+        can be used in lieu of the [selected](Titanium.UI.TextArea.selected) event.
+
+        This method will return null on Android and undefined on iOS if the view has not yet been attached
+        to the window.
+    type: textAreaSelectedParams
+    permission: read-only
+    platforms: [iphone, ipad, android, macos]
+    since: "3.3.0"
+
+  - name: verticalAlign
+    summary: Vertical alignment within this text area.
+    type: [Number, String]
+    constants: Titanium.UI.TEXT_VERTICAL_ALIGNMENT_*
+    default: <Titanium.UI.TEXT_VERTICAL_ALIGNMENT_TOP>
+    platforms: [android, iphone, ipad, macos]
+    since: { android: "0.8", iphone: "13.3.0", ipad: "13.3.0", macos: "13.3.0" }
+
+events:
+  - name: blur
+    summary: Fired when this text area loses focus.
+    properties:
+      - name: value
+        summary: Value of this text area.
+        type: String
+
+  - name: change
+    summary: Fired when this text area value changes.
+    properties:
+      - name: value
+        summary: New value of this text area.
+        type: String
+      - name: contentHeight
+        summary: Content height value of this text area
+        type: Number
+        platforms: [iphone, ipad, macos]
+        since: {iphone: "11.0.0", ipad: "11.0.0", macos: "11.0.0"}
+
+  - name: focus
+    summary: Fired when this text area gains focus.
+    properties:
+      - name: value
+        summary: Value of this text area.
+        type: String
+
+  - name: link
+    summary: Fired when user interacts with a URL in the text area. See [handleLinks](Titanium.UI.TextArea.handleLinks).
+    description: |
+        The URL is set using the [ATTRIBUTE_LINK](Titanium.UI.ATTRIBUTE_LINK) property on the [attributedString](Titanium.UI.TextArea.attributedString).
+        This event is fired even in handleLinks is set to false. Only valid on iOS 7 and above.
+    properties:
+      - name: url
+        summary: The URL that is associated with this event.
+        type: String
+      - name: range
+        summary: An array of two numbers [location, length] describing the character range of the text associated with this URL.
+        type: Array
+      - name: bubbles
+        summary: This is false. This event does not bubble.
+        type: Boolean
+    platforms: [iphone,ipad, macos]
+    since: 3.2.0
+
+  - name: return
+    summary: Fired when the return key is pressed on the keyboard.
+    properties:
+      - name: value
+        summary: Value of this text area.
+        type: String
+
+  - name: selected
+    summary: Fired when text in this text area is selected.
+    properties:
+      - name: range
+        summary: Dictionary that describes the position and length of the selected text.
+        type: textAreaSelectedParams
+    platforms: [iphone, ipad, macos]
+
+examples:
+  - title: Basic Text Area with Customizations
+    example: |
+        This example creates a highly customized text area.
+
+        ``` js
+        var win = Ti.UI.createWindow();
+        var textArea = Ti.UI.createTextArea({
+          borderWidth: 2,
+          borderColor: '#bbb',
+          borderRadius: 5,
+          color: '#888',
+          font: {fontSize:20, fontWeight:'bold'},
+          keyboardType: Ti.UI.KEYBOARD_NUMBER_PAD,
+          returnKeyType: Ti.UI.RETURNKEY_GO,
+          textAlign: 'left',
+          value: 'I am a textarea',
+          top: 60,
+          width: 300, height : 70
+        });
+        win.add(textArea);
+        win.open();
+        ```
+
+  - title: Text Area with Custom Keyboard Toolbar (iOS)
+    example: |
+        On iOS, a configurable toolbar can be displayed above the virtual keyboard.
+        Toolbars can be used with both text areas and text fields. See <Titanium.UI.iOS.Toolbar>
+        for more information.
+
+        This code excerpt creates a text area with a toolbar:
+
+        Example using a custom keyboard toolbar:
+
+        ``` js
+        var send = Ti.UI.createButton({
+            style : Ti.UI.BUTTON_STYLE_OPTION_POSITIVE,
+            title : 'Send'
+        });
+
+        var camera = Ti.UI.createButton({
+            systemButton : Ti.UI.iOS.SystemButton.CAMERA
+        });
+
+        var cancel = Ti.UI.createButton({
+            systemButton : Ti.UI.iOS.SystemButton.CANCEL
+        });
+
+        var flexSpace = Ti.UI.createButton({
+            systemButton : Ti.UI.iOS.SystemButton.FLEXIBLE_SPACE
+        });
+
+        var textarea = Ti.UI.createTextArea({
+            borderColor : '#000',
+            color : '#000',
+            keyboardToolbar : [cancel, flexSpace, camera, flexSpace, send],
+            keyboardToolbarColor : '#999',
+            keyboardToolbarHeight : 40,
+            value : 'Focus to see keyboard with toolbar',
+            top : 10,
+            width : 300, height : 120
+        });
+        ```
+
+  - title: Alloy XML Markup
+    example: |
+        Previous basic text area with customizations example as an Alloy view.
+
+        ``` xml
+        <Alloy>
+            <Window id="win">
+                <TextArea id="textArea"
+                    borderWidth="2" borderColor="#bbb" borderRadius="5"
+                    color="#888" textAlign="left" value="I am a textarea"
+                    top="60" width="300" height="70" />
+            </Window>
+        </Alloy>
+        ```
+
+---
+name: textAreaSelectedParams
+summary: |
+    Dictionary object of parameters for the <Titanium.UI.TextArea.selected> event and <Titanium.UI.TextArea.selection> property that describes
+    position and length of the selected text.
+properties:
+  - name: location
+    summary: Starting position of selected text.
+    type: Number
+
+  - name: length
+    summary: Number of characters selected.
+    type: Number

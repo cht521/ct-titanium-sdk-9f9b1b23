@@ -1,0 +1,35 @@
+---
+name: Titanium.XML
+summary: The top level XML module.  The XML module is used for parsing and processing XML-based content.
+description: |
+    The API for this module is based on the W3C DOM specification.
+
+    Android and iOS implement the [DOM Level 2](https://www.w3.org/TR/DOM-Level-2-Core/core.html) specification
+    with some non-standard extensions, which are documented in the appropriate places.
+
+    Both iOS and Android lack DTD support.
+extends: Titanium.Module
+since: {android: "0.9", iphone: "0.9", ipad: "0.9", macos: "9.2.0"}
+platforms: [android, iphone, ipad, macos]
+methods:
+  - name: parseString
+    summary: |
+        Parses an XML string into a <Titanium.XML.Document> object.
+    description:
+        Throws an exception if the string can't be parsed into a valid
+        document.
+    returns:
+        type: Titanium.XML.Document
+    parameters:
+      - name: xml
+        summary: XML content as a string.
+        type: String
+
+  - name: serializeToString
+    summary: Serializes a [Node](Titanium.XML.Node) object into a string.
+    returns:
+        type: String
+    parameters:
+      - name: node
+        summary: XML [Node](Titanium.XML.Node) to serialize.
+        type: Titanium.XML.Node

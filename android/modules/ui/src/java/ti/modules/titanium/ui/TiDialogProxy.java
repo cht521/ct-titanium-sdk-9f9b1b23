@@ -1,0 +1,59 @@
+/**
+ * Titanium SDK
+ * Copyright TiDev, Inc. 04/07/2022-Present. All Rights Reserved.
+ * Licensed under the terms of the Apache Public License
+ * Please see the LICENSE included with this distribution for details.
+ */
+package ti.modules.titanium.ui;
+
+import android.app.Activity;
+
+import org.appcelerator.kroll.KrollDict;
+import org.appcelerator.kroll.annotations.Kroll;
+import org.appcelerator.kroll.common.CurrentActivityListener;
+import org.appcelerator.titanium.proxy.TiViewProxy;
+import org.appcelerator.titanium.util.TiUIHelper;
+
+@Kroll.proxy(parentModule = UIModule.class,
+	propertyAccessors = {
+		"title",
+		"titleid",
+		"message",
+		"buttonNames",
+		"androidView",
+		"options",
+		"selectedIndex",
+		"cancel"
+	})
+public abstract class TiDialogProxy extends TiViewProxy
+{
+	protected boolean showing = false;
+
+	public TiDialogProxy()
+	{
+		super();
+	}
+
+	@Override
+	public void show(final KrollDict options)
+	{
+		showing = true;
+		TiUIHelper.waitForCurrentActivity(new CurrentActivityListener()
+		{
+			@Override
+			public void onCurrentActivityReady(Activity activity)
+			{
+				if (showing) {
+					TiDialogProxy.super.show(options);
+				}
+			}
+		});
+	}
+
+	@Override
+	public void hide(KrollDict options)
+	{
+		showing = false;
+		super.hide(options);
+	}
+}

@@ -1,0 +1,27 @@
+{
+	"name": "titanium-mobile-ios",
+	"title": "iOS",
+	"description": "Titanium SDK iOS",
+	"type": "module",
+	"keywords": [
+		"tidev",
+		"titanium",
+		"mobile",
+		"ios",
+		"iphone",
+		"ipad"
+	],
+	"version": "__VERSION__",
+	"author": "TiDev, Inc. <npm@tidev.io>",
+	"minIosVersion": "15.0",
+	"minWatchosVersion": "8.0",
+	"vendorDependencies": {
+		"xcode": ">=15.0 <=26.x",
+		"ios sdk": ">=17.0 <=26.x"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git://github.com/tidev/titanium_mobile_ios.git"
+	},
+	"license": "Apache Public License v2"
+}

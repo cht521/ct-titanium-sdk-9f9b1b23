@@ -1,0 +1,59 @@
+---
+name: Titanium.Utils
+summary: |
+    The top-level Utils module, containing a set of JavaScript methods that are often useful when
+    building applications.
+extends: Titanium.Module
+since: {android: "0.9", iphone: "0.9", ipad: "0.9", macos: "9.2.0"}
+platforms: [android, iphone, ipad, macos]
+methods:
+  - name: base64decode
+    summary: Returns the specified data decoded from Base64.
+    description: |
+        The parameter can be a String, Ti.Blob or Ti.File (iOS since 7.0.2 and Android since 3.3.0).
+    returns:
+        type: Titanium.Blob
+    parameters:
+      - name: obj
+        summary: Data to decode.
+        type: [String, Titanium.Blob, Titanium.Filesystem.File]
+
+  - name: base64encode
+    summary: Returns the specified data encoded to Base64.
+    description: |
+        The parameter can be a String, Ti.Blob or Ti.File (iOS since 7.0.2 and Android since 3.3.0).
+    returns:
+        type: Titanium.Blob
+    parameters:
+      - name: obj
+        summary: Data to encode.
+        type: [String, Titanium.Blob, Titanium.Filesystem.File]
+
+  - name: md5HexDigest
+    summary: Returns a MD5 digest of the specified data as a hex-based String.
+    returns:
+        type: String
+    parameters:
+      - name: obj
+        summary: Data to calculate.
+        type: [String, Titanium.Blob]
+
+  - name: sha1
+    since: "1.3.2"
+    summary: Returns a SHA-1 hash of the specified data as a hex-based String.
+    returns:
+        type: String
+    parameters:
+      - name: obj
+        summary: Data to calculate.
+        type: [String, Titanium.Blob]
+
+  - name: sha256
+    since: "1.8.0"
+    summary: Returns a SHA-256 hash of the specified data as a hex-based String.
+    returns:
+        type: String
+    parameters:
+      - name: obj
+        summary: Data to calculate.
+        type: [String, Titanium.Blob]
